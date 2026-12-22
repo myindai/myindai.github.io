@@ -1,0 +1,29 @@
+name: Publish the front page
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  schedule:
+    - cron: '47 4 * * *' # after the blogs, 10:17 in India
+permissions: { contents: read, pages: write, id-token: write, actions: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.go.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: hub, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { repository: myind-ai/blog-kit, ref: main, path: kit, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node kit/hub.mjs hub --out "$PWD/_site"
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site, include-hidden-files: true }
+      - id: go
+        uses: actions/deploy-pages@v5
+      - name: Keep the daily schedule on
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/enable"
