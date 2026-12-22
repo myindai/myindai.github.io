@@ -1,22 +1,22 @@
 {
-  "origin": "https://myind-ai.github.io",
+  "origin": "https://myindai.github.io",
   "name": "Myind AI blogs",
   "title": "Practical guides from the Myind AI apps",
   "description": "Seven small blogs on manga, speaking, files, job search, habits, finding customers and storytelling. Short answer first, then the steps and the sources.",
   "bg": "#fff",
   "blogs": [
-    "https://myind-ai.github.io/drishan-blog/",
-    "https://myind-ai.github.io/unmute-blog/",
-    "https://myind-ai.github.io/myind-blog/",
-    "https://myind-ai.github.io/kaabil-blog/",
-    "https://myind-ai.github.io/relog-blog/",
-    "https://myind-ai.github.io/openreply-blog/",
-    "https://myind-ai.github.io/whatif-blog/"
+    "https://myindai.github.io/drishan-blog/",
+    "https://myindai.github.io/unmute-blog/",
+    "https://myindai.github.io/myind-blog/",
+    "https://myindai.github.io/kaabil-blog/",
+    "https://myindai.github.io/relog-blog/",
+    "https://myindai.github.io/openreply-blog/",
+    "https://myindai.github.io/whatif-blog/"
   ],
   "nav": [
     [
       "Source on GitHub",
-      "https://github.com/myind-ai/blog-kit"
+      "https://github.com/myindai/blog-kit"
     ]
   ],
   "get": [
